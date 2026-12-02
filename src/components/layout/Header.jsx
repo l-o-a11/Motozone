@@ -199,7 +199,7 @@ export default function Header() {
                                   {prod.name}
                                 </p>
                                 <p className="text-[11px] text-slate-400">
-                                  {prod.partBrand} · {prod.sku}
+                                  {prod.sku}
                                 </p>
                               </div>
                               <span className="shrink-0 text-xs font-bold text-indigo-300">

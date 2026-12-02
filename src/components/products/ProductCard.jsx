@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ShoppingCart, Star, CheckCircle2, Eye } from 'lucide-react';
 import { useCartStore } from '../../store/cartStore';
@@ -30,37 +29,17 @@ export default function ProductCard({ product, visualCamera }) {
         </div>
 
         {/* Visual */}
-        <Link to={`/producto/${product.id}`} className="block overflow-hidden rounded-xl">
-          <div style={{ perspective: '900px' }}>
-            <motion.div
-              animate={
-                visualCamera === 'orbit'
-                  ? { rotateY: [0, 360] }
-                  : visualCamera === 'right'
-                    ? { rotateY: -12, rotateX: 3 }
-                    : undefined
-              }
-              transition={
-                visualCamera === 'orbit'
-                  ? { duration: 8, ease: 'linear', repeat: Infinity }
-                  : { duration: 0.6, ease: 'easeOut' }
-              }
-              style={{ transformStyle: 'preserve-3d' }}
-            >
-              <ProductVisual
-                visualType={product.visualType}
-                sku={product.sku}
-                className="h-44 transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-            </motion.div>
-          </div>
+        <Link to={`/producto/${product.id}`} className="block">
+          <ProductVisual
+            visualType={product.visualType}
+            productId={product.id}
+            sku={product.sku}
+            className="h-52"
+          />
         </Link>
 
         {/* Meta */}
-        <div className="mt-3.5 flex items-center justify-between gap-2 text-[11px]">
-          <span className="font-bold uppercase tracking-wider text-indigo-300">
-            {product.partBrand}
-          </span>
+        <div className="mt-3.5 flex items-center justify-end gap-2 text-[11px]">
           <span className="inline-flex items-center gap-1 text-amber-300 font-semibold">
             <Star className="h-3.5 w-3.5 fill-amber-300" />
             {product.rating.toFixed(1)}

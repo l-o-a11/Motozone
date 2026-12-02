@@ -6,7 +6,7 @@ import ProductVisual from '../products/ProductVisual';
 export default function CartItem({ item, onUpdateQuantity, onRemove }) {
   return (
     <div className="flex gap-3 rounded-xl border border-[#2F2FE4]/30 bg-[#1A1953]/35 p-3">
-      <ProductVisual visualType={item.visualType} className="h-20 w-20 shrink-0" />
+      <ProductVisual visualType={item.visualType} productId={item.id} className="h-20 w-20 shrink-0" />
 
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
@@ -24,7 +24,7 @@ export default function CartItem({ item, onUpdateQuantity, onRemove }) {
         </div>
 
         <p className="mt-0.5 font-mono text-[10px] text-slate-400">
-          Ref: {item.sku} · {item.partBrand}
+          Ref: {item.sku}
         </p>
         <p className="mt-0.5 truncate text-[10px] text-indigo-300">
           Compatibilidad: {item.addedForBike || item.compatibleModels?.[0]}

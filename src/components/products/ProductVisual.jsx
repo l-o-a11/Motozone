@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   Cog,
   Disc,
@@ -12,6 +12,25 @@ import {
   Droplets,
   Layers,
 } from 'lucide-react';
+import { PRODUCT_MODELS } from '../../data/productModels';
+
+const ProductModel3D = lazy(() => import('./ProductModel3D'));
+
+// Productos sin .glb: se muestran con un modelo 3D propio (sin imágenes ni íconos).
+const PROCEDURAL_TYPES = ['tire', 'exhaust'];
+
+class ModelBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 const VISUAL_MAP = {
   engine: { Icon: Cog, code: 'ENG-V4', accent: 'from-[#2F2FE4]/35 to-[#162E93]/20' },
@@ -35,9 +54,39 @@ const VISUAL_MAP = {
   helmet: { Icon: Shield, code: 'PRO-ECE', accent: 'from-[#2F2FE4]/45 to-[#1A1953]/30' },
 };
 
-export default function ProductVisual({ visualType = 'engine', sku = '', className = 'h-44' }) {
+export default function ProductVisual({ visualType = 'engine', sku = '', productId = '', className = 'h-44' }) {
   const cfg = VISUAL_MAP[visualType] || VISUAL_MAP.engine;
   const Icon = cfg.Icon;
+  const modelUrl = PRODUCT_MODELS[productId];
+  const procedural = !modelUrl && PROCEDURAL_TYPES.includes(visualType) ? visualType : null;
+  const has3D = Boolean(modelUrl || procedural);
+  const holderRef = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  // Solo se monta el canvas WebGL mientras el producto está en pantalla.
+  useEffect(() => {
+    if (!has3D || !holderRef.current) return undefined;
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
+      rootMargin: '80px',
+    });
+    io.observe(holderRef.current);
+    return () => io.disconnect();
+  }, [has3D]);
+
+  if (has3D) {
+    // Sin cuadro ni borde de fondo: el modelo 3D flota directamente sobre la tarjeta.
+    return (
+      <div ref={holderRef} className={`relative ${className}`}>
+        {visible && (
+          <ModelBoundary>
+            <Suspense fallback={null}>
+              <ProductModel3D url={modelUrl} procedural={procedural} />
+            </Suspense>
+          </ModelBoundary>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div

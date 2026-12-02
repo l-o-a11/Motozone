@@ -23,8 +23,8 @@ export default function MotorcycleViewer() {
   const selectedVehicle = useCartStore((s) => s.selectedVehicle);
 
   const [hoveredPartId, setHoveredPartId] = useState(null);
-  const [viewMode, setViewMode] = useState('2d-studio'); // '2d-studio' | '2d-blueprint' | '3d-r3f'
-  const [camera3DPreset, setCamera3DPreset] = useState('right');
+  const [viewMode, setViewMode] = useState('3d-r3f');
+  const [camera3DPreset, setCamera3DPreset] = useState('orbit');
   const [zoom, setZoom] = useState(1);
   const [rotationY, setRotationY] = useState(0);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -53,45 +53,10 @@ export default function MotorcycleViewer() {
     <section id="explorador-moto" className="relative z-10 py-10">
       {/* Top Toolbar: View modes + Camera controls */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#2F2FE4]/30 bg-[#1A1953]/35 p-3 backdrop-blur-md">
-        {/* Mode Switcher */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setViewMode('2d-studio')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
-              viewMode === '2d-studio'
-                ? 'bg-[#2F2FE4] text-white shadow-neon'
-                : 'bg-[#080616]/60 text-slate-300 hover:text-white'
-            }`}
-          >
-            <ImageIcon className="h-3.5 w-3.5" />
-            Modelo 2D Estudio
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode('2d-blueprint')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
-              viewMode === '2d-blueprint'
-                ? 'bg-[#2F2FE4] text-white shadow-neon'
-                : 'bg-[#080616]/60 text-slate-300 hover:text-white'
-            }`}
-          >
-            <Layers className="h-3.5 w-3.5" />
-            Blueprint 2D
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode('3d-r3f')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
-              viewMode === '3d-r3f'
-                ? 'bg-[#2F2FE4] text-white shadow-neon'
-                : 'bg-[#080616]/60 text-slate-300 hover:text-white'
-            }`}
-          >
-            <Box className="h-3.5 w-3.5" />
-            Escena 3D (R3F)
-          </button>
-        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#2F2FE4] px-3 py-2 text-xs font-bold text-white shadow-neon">
+          <Box className="h-3.5 w-3.5" />
+          Modelo 3D
+        </span>
 
         {/* Camera & Orbit Controls */}
         <div className="flex flex-wrap items-center gap-2">

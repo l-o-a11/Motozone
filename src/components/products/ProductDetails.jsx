@@ -49,9 +49,10 @@ export default function ProductDetailsView({ product }) {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Image Gallery */}
         <div className="lg:col-span-6 space-y-3">
-          <div className="glass-panel rounded-2xl p-4">
+          <div>
             <ProductVisual
               visualType={product.visualType}
+              productId={product.id}
               sku={galleryViews[activeGalleryIdx].sku}
               className="h-72 sm:h-96"
             />
@@ -68,7 +69,7 @@ export default function ProductDetailsView({ product }) {
                     : 'border-[#2F2FE4]/25 bg-[#1A1953]/30 hover:border-[#2F2FE4]/60'
                 }`}
               >
-                <ProductVisual visualType={product.visualType} className="h-16" />
+                <ProductVisual visualType={product.visualType} productId={product.id} className="h-16" />
                 <p className="mt-1.5 truncate text-[11px] font-semibold text-slate-200">
                   {view.label}
                 </p>
@@ -82,7 +83,7 @@ export default function ProductDetailsView({ product }) {
           <div className="glass-panel rounded-2xl p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="rounded-lg bg-[#2F2FE4]/25 border border-[#2F2FE4]/55 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-200">
-                {product.partBrand} · {product.category}
+                {product.category}
               </span>
               <span className="inline-flex items-center gap-1 text-sm font-bold text-amber-300">
                 <Star className="h-4 w-4 fill-amber-300" />

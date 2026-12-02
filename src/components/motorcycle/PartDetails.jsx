@@ -91,13 +91,11 @@ export default function PartDetails({ selectedPartId }) {
                   <div className="flex gap-3">
                     <ProductVisual
                       visualType={product.visualType}
+                      productId={product.id}
                       className="h-20 w-20 shrink-0"
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-300">
-                          {product.partBrand}
-                        </span>
+                      <div className="flex items-center justify-end gap-1">
                         <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300">
                           <CheckCircle2 className="h-3 w-3" />
                           Compatible
@@ -163,7 +161,7 @@ export default function PartDetails({ selectedPartId }) {
                           {product.name}
                         </p>
                         <p className="text-[11px] text-slate-400">
-                          {product.partBrand} · {formatCOP(product.price)}
+                          {formatCOP(product.price)}
                         </p>
                       </div>
                       <button
