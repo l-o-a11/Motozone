@@ -11,7 +11,6 @@ import {
   Image as ImageIcon,
 } from 'lucide-react';
 import { MOTORCYCLE_PARTS, PART_SYSTEM_GROUPS } from '../../data/motorcycleParts';
-import { BRANDS } from '../../data/brands';
 import { MOTORCYCLES } from '../../data/motorcycles';
 import { useCartStore } from '../../store/cartStore';
 import MotorcycleModel, { CAMERA_3D_PRESETS } from './MotorcycleModel';
@@ -32,9 +31,8 @@ export default function MotorcycleViewer() {
   const [showHotspots, setShowHotspots] = useState(true);
   const [activeGroupFilter, setActiveGroupFilter] = useState('all');
 
-  const activeBrand = BRANDS.find((b) => b.id === selectedVehicle.brandId);
   const activeModel = MOTORCYCLES.find((m) => m.id === selectedVehicle.modelId);
-  const activeVehicleLabel = `${activeBrand?.name || ''} ${activeModel?.name || ''}`;
+  const activeVehicleLabel = activeModel?.name || '';
   const isSpecificAgusta = activeModel?.id === 'agusta-bravo-1000-rr';
 
   const handleResetCamera = () => {

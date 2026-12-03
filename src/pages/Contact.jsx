@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Mail, MapPin, Phone, Clock, CheckCircle2, Send } from 'lucide-react';
-import { BRANDS } from '../data/brands';
 
 export default function Contact() {
   const pageRef = useRef(null);
@@ -13,7 +12,6 @@ export default function Contact() {
   const [form, setForm] = useState({
     nombre: '',
     correo: '',
-    marcaMoto: BRANDS[0].name,
     mensaje: '',
   });
   const [sent, setSent] = useState(false);
@@ -121,13 +119,13 @@ export default function Contact() {
                 Consulta registrada en modo demostración
               </h2>
               <p className="mt-2 text-sm text-slate-300">
-                Recibimos tu solicitud para <strong className="text-white">{form.marcaMoto}</strong> a nombre de {form.nombre}.
+                Recibimos tu solicitud a nombre de {form.nombre}.
               </p>
               <button
                 type="button"
                 onClick={() => {
                   setSent(false);
-                  setForm({ nombre: '', correo: '', marcaMoto: BRANDS[0].name, mensaje: '' });
+                  setForm({ nombre: '', correo: '', mensaje: '' });
                 }}
                 className="mt-6 rounded-xl bg-[#2F2FE4] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-neon"
               >
@@ -166,23 +164,6 @@ export default function Contact() {
                     className="w-full rounded-xl border border-[#2F2FE4]/35 bg-[#080616]/90 px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#2F2FE4]"
                   />
                 </div>
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-xs font-bold text-indigo-200">
-                  Marca de motocicleta
-                </label>
-                <select
-                  value={form.marcaMoto}
-                  onChange={(e) => setForm((f) => ({ ...f, marcaMoto: e.target.value }))}
-                  className="w-full rounded-xl border border-[#2F2FE4]/35 bg-[#080616]/90 px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#2F2FE4]"
-                >
-                  {BRANDS.map((b) => (
-                    <option key={b.id} value={b.name}>
-                      {b.name}
-                    </option>
-                  ))}
-                </select>
               </div>
 
               <div>

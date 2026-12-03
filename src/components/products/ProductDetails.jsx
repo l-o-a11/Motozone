@@ -11,7 +11,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useCartStore } from '../../store/cartStore';
-import { BRANDS } from '../../data/brands';
+import { MOTORCYCLES } from '../../data/motorcycles';
 import { PRODUCTS } from '../../data/products';
 import { formatCOP } from '../../utils/formatters';
 import ProductVisual from './ProductVisual';
@@ -23,7 +23,7 @@ export default function ProductDetailsView({ product }) {
   const addItem = useCartStore((s) => s.addItem);
   const selectedVehicle = useCartStore((s) => s.selectedVehicle);
 
-  const activeBrand = BRANDS.find((b) => b.id === selectedVehicle.brandId);
+  const activeModel = MOTORCYCLES.find((m) => m.id === selectedVehicle.modelId);
   const isCompatible = product.compatibleBrands.includes(selectedVehicle.brandId);
 
   const galleryViews = [
@@ -123,30 +123,17 @@ export default function ProductDetailsView({ product }) {
                 {isCompatible ? (
                   <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-300">
                     <CheckCircle2 className="h-4 w-4" />
-                    Compatible con tu {activeBrand?.name}
+                    Compatible con tu moto
                   </span>
                 ) : (
                   <span className="text-xs text-slate-400">
-                    Verifica referencia para {activeBrand?.name}
+                    Revisa los modelos compatibles
                   </span>
                 )}
               </div>
               <p className="mt-2 text-xs text-slate-300">
                 Modelos compatibles: {product.compatibleModels.join(' · ')}
               </p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {product.compatibleBrands.map((bId) => {
-                  const brand = BRANDS.find((b) => b.id === bId);
-                  return (
-                    <span
-                      key={bId}
-                      className="rounded-md bg-[#1A1953]/70 px-2 py-0.5 text-[10px] font-semibold text-indigo-200 border border-[#2F2FE4]/25"
-                    >
-                      {brand?.name || bId}
-                    </span>
-                  );
-                })}
-              </div>
             </div>
 
             {/* Quantity & Add */}
@@ -175,7 +162,7 @@ export default function ProductDetailsView({ product }) {
 
               <button
                 type="button"
-                onClick={() => addItem(product, qty, activeBrand?.name)}
+                onClick={() => addItem(product, qty, activeModel?.name)}
                 className="fluid-sweep flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2F2FE4] to-[#162E93] px-6 py-3.5 text-sm font-extrabold uppercase tracking-wider text-white shadow-neon-strong transition hover:brightness-110 active:scale-95"
               >
                 <ShoppingCart className="h-4 w-4" />

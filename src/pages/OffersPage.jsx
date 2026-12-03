@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Tag } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
-import ProductCard from '../components/products/ProductCard';
+import ProductGrid from '../components/products/ProductGrid';
 
 export default function OffersPage() {
   const discountedProducts = useMemo(
@@ -33,11 +33,7 @@ export default function OffersPage() {
       <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-6">
         Todas las Ofertas Activas ({discountedProducts.length})
       </h2>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {discountedProducts.map((product) => (
-          <ProductCard key={product.id} product={product} visualCamera="right" />
-        ))}
-      </div>
+      <ProductGrid products={discountedProducts} />
     </div>
   );
 }

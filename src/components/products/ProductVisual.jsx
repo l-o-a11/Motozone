@@ -15,6 +15,7 @@ import {
 import { PRODUCT_MODELS } from '../../data/productModels';
 
 const ProductModel3D = lazy(() => import('./ProductModel3D'));
+let nextProductModelStartAt = 0;
 
 // Productos sin .glb: se muestran con un modelo 3D propio (sin imágenes ni íconos).
 const PROCEDURAL_TYPES = ['tire', 'exhaust'];
@@ -66,11 +67,23 @@ export default function ProductVisual({ visualType = 'engine', sku = '', product
   // Solo se monta el canvas WebGL mientras el producto está en pantalla.
   useEffect(() => {
     if (!has3D || !holderRef.current) return undefined;
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
-      rootMargin: '80px',
-    });
-    io.observe(holderRef.current);
-    return () => io.disconnect();
+    let startTimer;
+    // Start downloading and preparing the GLB before its card enters the viewport.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        const startAt = Math.max(Date.now(), nextProductModelStartAt);
+        nextProductModelStartAt = startAt + 90;
+        startTimer = window.setTimeout(() => setVisible(true), startAt - Date.now());
+      } else {
+        window.clearTimeout(startTimer);
+        setVisible(false);
+      }
+    }, { rootMargin: '120px 0px' });
+    observer.observe(holderRef.current);
+    return () => {
+      window.clearTimeout(startTimer);
+      observer.disconnect();
+    };
   }, [has3D]);
 
   if (has3D) {

@@ -1,13 +1,11 @@
 import React from 'react';
 import { Search, X } from 'lucide-react';
-import { BRANDS } from '../../data/brands';
 import { PRODUCT_CATEGORIES } from '../../data/products';
 
 export default function ProductFilters({
   filters,
   onChange,
   onReset,
-  partBrands,
 }) {
   return (
     <aside className="glass-panel rounded-2xl p-5 space-y-5">
@@ -42,25 +40,6 @@ export default function ProductFilters({
         </div>
       </div>
 
-      {/* Marca de motocicleta */}
-      <div>
-        <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-indigo-300">
-          Marca de motocicleta
-        </label>
-        <select
-          value={filters.bikeBrand}
-          onChange={(e) => onChange('bikeBrand', e.target.value)}
-          className="w-full rounded-xl border border-[#2F2FE4]/35 bg-[#080616]/90 px-3 py-2 text-xs font-semibold text-white outline-none focus:border-[#2F2FE4]"
-        >
-          <option value="">Todas las marcas (11)</option>
-          {BRANDS.map((b) => (
-            <option key={b.id} value={b.id}>
-              {b.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
       {/* Categoría */}
       <div>
         <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-indigo-300">
@@ -75,25 +54,6 @@ export default function ProductFilters({
           {PRODUCT_CATEGORIES.map((cat) => (
             <option key={cat} value={cat}>
               {cat}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* Marca del repuesto */}
-      <div>
-        <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-indigo-300">
-          Marca del repuesto
-        </label>
-        <select
-          value={filters.partBrand}
-          onChange={(e) => onChange('partBrand', e.target.value)}
-          className="w-full rounded-xl border border-[#2F2FE4]/35 bg-[#080616]/90 px-3 py-2 text-xs font-semibold text-white outline-none focus:border-[#2F2FE4]"
-        >
-          <option value="">Todos los fabricantes</option>
-          {partBrands.map((pb) => (
-            <option key={pb} value={pb}>
-              {pb}
             </option>
           ))}
         </select>

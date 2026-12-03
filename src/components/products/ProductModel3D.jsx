@@ -1,11 +1,13 @@
 import React, { useLayoutEffect, useMemo } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, useGLTF } from '@react-three/drei';
+import { Html, OrbitControls, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 
 // Mallas que vienen incrustadas en los .glb exportados desde Blender y que NO son
 // parte del producto: suelos/planos de apoyo y la luz softbox. Se eliminan al cargar.
-const BACKDROP_NAME = /^(suelo|floor|ground|piso|plataforma|softbox)/i;
+const BACKDROP_NAME = /^(?:suelo|floor|ground|piso|plataforma|softbox|plane|plano|escritorio|reflejo_(?:frontal|izq))(?:$|[._\s-])/i;
+const MIRROR_PACKAGE = /^(?:caja_tapa|textocaja|bandeja_.*)$/i;
+useGLTF.setDecoderPath('/draco/');
 
 function isBackdrop(obj) {
   for (let o = obj; o; o = o.parent) {
@@ -24,7 +26,8 @@ function GLBModel({ url }) {
     const clone = scene.clone(true);
     const toRemove = [];
     clone.traverse((o) => {
-      if (o !== clone && isBackdrop(o)) toRemove.push(o);
+      const mirrorPackage = url === '/models/espejos-stealth.glb' && MIRROR_PACKAGE.test(o.name || '');
+      if (o !== clone && (isBackdrop(o) || mirrorPackage)) toRemove.push(o);
     });
     toRemove.forEach((o) => o.parent && o.parent.remove(o));
 
@@ -129,20 +132,31 @@ function ProceduralExhaust() {
 
 const PROCEDURAL = { tire: ProceduralTire, exhaust: ProceduralExhaust };
 
+function ModelLoadingIndicator() {
+  return (
+    <Html center>
+      <div className="whitespace-nowrap rounded-lg border border-[#2F2FE4]/40 bg-[#080616]/90 px-3 py-1.5 text-[10px] font-semibold text-indigo-200 shadow-lg">
+        Cargando modelo 3D…
+      </div>
+    </Html>
+  );
+}
+
 export default function ProductModel3D({ url, procedural }) {
   const Proc = procedural ? PROCEDURAL[procedural] : null;
   return (
     <Canvas
-      dpr={[1, 1.5]}
+      dpr={1}
       camera={{ position: [2.6, 1.6, 3.2], fov: 35 }}
-      gl={{ antialias: true, alpha: true }}
+      frameloop="always"
+      gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}
       style={{ background: 'transparent' }}
     >
       <ambientLight intensity={0.9} />
       <hemisphereLight args={['#c7d2fe', '#1A1953', 0.9]} />
       <directionalLight position={[4, 5, 3]} intensity={2.2} />
       <directionalLight position={[-4, 2, -3]} intensity={1.1} color="#8da2ff" />
-      <React.Suspense fallback={null}>
+      <React.Suspense fallback={<ModelLoadingIndicator />}>
         {Proc ? (
           <Fit>
             <Proc />
@@ -156,7 +170,7 @@ export default function ProductModel3D({ url, procedural }) {
         enablePan={false}
         enableZoom={false}
         autoRotate
-        autoRotateSpeed={2.2}
+        autoRotateSpeed={1.2}
       />
     </Canvas>
   );

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Flame, Sparkles, Star, Wrench, ArrowRight } from 'lucide-react';
 import { PRODUCTS } from '../../data/products';
-import ProductCard from '../products/ProductCard';
+import ProductGrid from '../products/ProductGrid';
 
 const TABS = [
   { id: 'all', label: 'Repuestos Destacados', Icon: Star },
@@ -16,8 +16,8 @@ export default function FeaturedProducts() {
 
   const items =
     activeTab === 'all'
-      ? PRODUCTS.filter((p) => p.sectionTag === 'featured' || p.sectionTag === 'bestseller').slice(0, 4)
-      : PRODUCTS.filter((p) => p.sectionTag === activeTab).slice(0, 4);
+      ? PRODUCTS.filter((p) => p.sectionTag === 'featured' || p.sectionTag === 'bestseller')
+      : PRODUCTS.filter((p) => p.sectionTag === activeTab);
 
   return (
     <section className="relative z-10 py-16">
@@ -51,11 +51,7 @@ export default function FeaturedProducts() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <ProductGrid products={items} />
 
         <div className="mt-8 text-center">
           <Link

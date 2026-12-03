@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
-import ProductCard from '../components/products/ProductCard';
+import ProductGrid from '../components/products/ProductGrid';
 
 export default function Accessories() {
   const [categoryTab, setCategoryTab] = useState('all');
@@ -71,11 +71,7 @@ export default function Accessories() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {visibleProducts.map((product) => (
-          <ProductCard key={product.id} product={product} visualCamera="orbit" />
-        ))}
-      </div>
+      <ProductGrid products={visibleProducts} />
     </div>
   );
 }

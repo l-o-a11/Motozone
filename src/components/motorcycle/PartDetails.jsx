@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import { MOTORCYCLE_PARTS, PART_SYSTEM_GROUPS } from '../../data/motorcycleParts';
 import { PRODUCTS } from '../../data/products';
-import { BRANDS } from '../../data/brands';
 import { MOTORCYCLES } from '../../data/motorcycles';
 import { useCartStore } from '../../store/cartStore';
 import { formatCOP } from '../../utils/formatters';
@@ -23,9 +22,8 @@ export default function PartDetails({ selectedPartId }) {
   const part = MOTORCYCLE_PARTS.find((p) => p.id === selectedPartId) || MOTORCYCLE_PARTS[0];
   const group = PART_SYSTEM_GROUPS.find((g) => g.id === part.systemGroup);
 
-  const activeBrand = BRANDS.find((b) => b.id === selectedVehicle.brandId);
   const activeModel = MOTORCYCLES.find((m) => m.id === selectedVehicle.modelId);
-  const activeBikeLabel = `${activeBrand?.name || ''} ${activeModel?.name || ''} (${selectedVehicle.year})`;
+  const activeBikeLabel = `${activeModel?.name || 'Moto seleccionada'} (${selectedVehicle.year})`;
 
   const partProducts = PRODUCTS.filter((p) => p.partId === part.id);
   const compatibleProducts = partProducts.filter((p) =>
@@ -137,10 +135,10 @@ export default function PartDetails({ selectedPartId }) {
               <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 p-3.5 text-xs text-amber-100">
                 <div className="flex items-center gap-2 font-bold">
                   <ShieldAlert className="h-4 w-4 text-amber-300" />
-                  Sin coincidencia directa para {activeBrand?.name} en esta subparte
+                  Sin coincidencia directa para esta moto en esta subparte
                 </div>
                 <p className="mt-1 text-slate-300">
-                  Puedes revisar alternativas universales o cambiar la marca en el selector.
+                  Puedes revisar alternativas universales o los modelos compatibles.
                 </p>
               </div>
             )}
@@ -180,7 +178,7 @@ export default function PartDetails({ selectedPartId }) {
 
           {/* Footer link to full filtered catalog */}
           <Link
-            to={`/catalogo?categoria=${encodeURIComponent(part.catalogCategory)}&marca=${selectedVehicle.brandId}`}
+            to={`/catalogo?categoria=${encodeURIComponent(part.catalogCategory)}`}
             className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-[#2F2FE4]/40 bg-[#1A1953]/50 py-2.5 text-xs font-bold text-indigo-100 transition hover:bg-[#2F2FE4] hover:text-white"
           >
             <Layers className="h-4 w-4" />

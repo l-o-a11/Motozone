@@ -1,10 +1,10 @@
 import React from 'react';
 import { Tag } from 'lucide-react';
 import { PRODUCTS } from '../../data/products';
-import ProductCard from '../products/ProductCard';
+import ProductGrid from '../products/ProductGrid';
 
 export default function Offers() {
-  const offerProducts = PRODUCTS.filter((p) => p.discountPercent > 0).slice(0, 4);
+  const offerProducts = PRODUCTS.filter((p) => p.discountPercent > 0);
 
   return (
     <section id="ofertas" className="relative z-10 py-16">
@@ -25,11 +25,7 @@ export default function Offers() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {offerProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          <ProductGrid products={offerProducts} />
         </div>
       </div>
     </section>

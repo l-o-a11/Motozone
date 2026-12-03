@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingCart, Star, CheckCircle2, Eye } from 'lucide-react';
 import { useCartStore } from '../../store/cartStore';
-import { BRANDS } from '../../data/brands';
 import { formatCOP } from '../../utils/formatters';
 import ProductVisual from './ProductVisual';
 
@@ -10,7 +9,6 @@ export default function ProductCard({ product, visualCamera }) {
   const addItem = useCartStore((s) => s.addItem);
   const selectedVehicle = useCartStore((s) => s.selectedVehicle);
 
-  const activeBrand = BRANDS.find((b) => b.id === selectedVehicle.brandId);
   const isCompatible = product.compatibleBrands.includes(selectedVehicle.brandId);
 
   return (
@@ -64,10 +62,10 @@ export default function ProductCard({ product, visualCamera }) {
             {isCompatible ? (
               <span className="inline-flex items-center gap-1 font-bold text-emerald-300">
                 <CheckCircle2 className="h-3 w-3" />
-                Apta {activeBrand?.name}
+                Compatible con tu moto
               </span>
             ) : (
-              <span className="text-slate-400">Otras marcas</span>
+              <span className="text-slate-400">Compatibilidad pendiente</span>
             )}
           </div>
           <p className="mt-1 truncate text-slate-300">
@@ -97,7 +95,7 @@ export default function ProductCard({ product, visualCamera }) {
         <div className="mt-3 grid grid-cols-5 gap-2">
           <button
             type="button"
-            onClick={() => addItem(product, 1, activeBrand?.name)}
+            onClick={() => addItem(product, 1)}
             className="col-span-4 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2F2FE4] to-[#162E93] px-3 py-2.5 text-xs font-bold text-white shadow-neon transition hover:brightness-110 active:scale-95"
           >
             <ShoppingCart className="h-4 w-4" />

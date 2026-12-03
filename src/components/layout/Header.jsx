@@ -15,7 +15,6 @@ import Navigation from './Navigation';
 import { useCartStore } from '../../store/cartStore';
 import { PRODUCTS } from '../../data/products';
 import { MOTORCYCLE_PARTS } from '../../data/motorcycleParts';
-import { BRANDS } from '../../data/brands';
 import { MOTORCYCLES } from '../../data/motorcycles';
 import { formatCOP } from '../../utils/formatters';
 
@@ -38,7 +37,6 @@ export default function Header() {
     [items]
   );
 
-  const activeBrand = BRANDS.find((b) => b.id === selectedVehicle.brandId);
   const activeModel = MOTORCYCLES.find((m) => m.id === selectedVehicle.modelId);
 
   useEffect(() => {
@@ -64,7 +62,6 @@ export default function Header() {
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.sku.toLowerCase().includes(q) ||
-        p.partBrand.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q)
     ).slice(0, 5);
     const matchedParts = MOTORCYCLE_PARTS.filter((pt) =>
@@ -322,7 +319,7 @@ export default function Header() {
                   Motocicleta seleccionada
                 </p>
                 <p className="mt-1 font-display text-lg font-bold text-white">
-                  {activeBrand?.name} {activeModel?.name}
+                  {activeModel?.name}
                 </p>
                 <p className="text-xs text-slate-300 mt-0.5">
                   Cilindraje: {selectedVehicle.displacement} · Año: {selectedVehicle.year}

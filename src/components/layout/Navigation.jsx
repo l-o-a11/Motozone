@@ -4,7 +4,6 @@ import { Link, useLocation } from 'react-router-dom';
 export const NAV_LINKS = [
   { label: 'Inicio', to: '/' },
   { label: 'Repuestos', to: '/repuestos' },
-  { label: 'Marcas', to: '/marcas' },
   { label: 'Explorar moto 3D', to: '/explorador', highlight: true },
   { label: 'Accesorios', to: '/accesorios' },
   { label: 'Ofertas', to: '/ofertas' },

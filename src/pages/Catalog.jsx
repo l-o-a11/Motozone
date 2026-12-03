@@ -4,16 +4,13 @@ import gsap from 'gsap';
 import { SlidersHorizontal, Clapperboard, RotateCcw, FastForward } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import { useCartStore } from '../store/cartStore';
-import MotorcycleSelector from '../components/motorcycle/MotorcycleSelector';
 import ProductFilters from '../components/products/ProductFilters';
 import ProductGrid from '../components/products/ProductGrid';
 import { useFluidAnimations } from '../hooks/useFluidAnimations';
 
 const INITIAL_FILTERS = {
   query: '',
-  bikeBrand: '',
   category: '',
-  partBrand: '',
   availability: '',
   maxPrice: 9500000,
   onlyCompatible: false,
@@ -39,7 +36,6 @@ export default function Catalog() {
 
   const [filters, setFilters] = useState(() => ({
     ...INITIAL_FILTERS,
-    bikeBrand: searchParams.get('marca') || '',
     category: searchParams.get('categoria') || '',
     query: searchParams.get('q') || '',
   }));
@@ -101,21 +97,14 @@ export default function Catalog() {
   }, [cinemaKey]);
 
   useEffect(() => {
-    const marca = searchParams.get('marca');
     const categoria = searchParams.get('categoria');
     const q = searchParams.get('q');
     setFilters((prev) => ({
       ...prev,
-      bikeBrand: marca !== null ? marca : prev.bikeBrand,
       category: categoria !== null ? categoria : prev.category,
       query: q !== null ? q : prev.query,
     }));
   }, [searchParams]);
-
-  const partBrands = useMemo(
-    () => Array.from(new Set(PRODUCTS.map((p) => p.partBrand))).sort(),
-    []
-  );
 
   const handleFilterChange = (key, value) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
@@ -132,21 +121,14 @@ export default function Catalog() {
         const matches =
           p.name.toLowerCase().includes(q) ||
           p.sku.toLowerCase().includes(q) ||
-          p.partBrand.toLowerCase().includes(q) ||
           p.category.toLowerCase().includes(q) ||
           p.compatibleModels.some((m) => m.toLowerCase().includes(q));
         if (!matches) return false;
-      }
-      if (filters.bikeBrand && !p.compatibleBrands.includes(filters.bikeBrand)) {
-        return false;
       }
       if (filters.onlyCompatible && !p.compatibleBrands.includes(selectedVehicle.brandId)) {
         return false;
       }
       if (filters.category && p.category !== filters.category) {
-        return false;
-      }
-      if (filters.partBrand && p.partBrand !== filters.partBrand) {
         return false;
       }
       if (filters.availability && !p.stockStatus.includes(filters.availability)) {
@@ -252,7 +234,7 @@ export default function Catalog() {
       <div id="catalogo-grid" className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#2F2FE4]">
-            Catálogo Multimarca (Datos Demo)
+            Catálogo de Repuestos (Datos Demo)
           </span>
           <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-white">
             Mostrando <span className="text-indigo-300">{filteredProducts.length}</span> de {PRODUCTS.length} referencias
@@ -269,27 +251,12 @@ export default function Catalog() {
         </button>
       </div>
 
-      {/* Compact Vehicle Compatibility Bar */}
-      <div className="mb-8">
-        <MotorcycleSelector
-          compact
-          onFilterCatalog={({ brandId, category }) => {
-            setFilters((prev) => ({
-              ...prev,
-              bikeBrand: brandId,
-              category: category || '',
-            }));
-          }}
-        />
-      </div>
-
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className={`lg:col-span-3 ${mobileFiltersOpen ? 'block' : 'hidden lg:block'}`}>
           <ProductFilters
             filters={filters}
             onChange={handleFilterChange}
             onReset={handleResetFilters}
-            partBrands={partBrands}
           />
         </div>
 

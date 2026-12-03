@@ -1,16 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone, ShieldCheck, Globe, Share2 } from 'lucide-react';
-import { BRANDS } from '../../data/brands';
+import { QRCodeSVG } from 'qrcode.react';
 
 export default function Footer() {
+  const apkDownloadUrl = new URL(`${import.meta.env.BASE_URL}downloads/MotoZone.apk`, window.location.origin).toString();
   return (
     <footer
       id="contacto"
       className="relative z-10 mt-24 border-t border-[#2F2FE4]/30 bg-gradient-to-b from-[#080616] via-[#0B0A26] to-[#080616]"
     >
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
           {/* Brand Summary */}
           <div>
             <div className="flex items-center gap-2.5">
@@ -22,7 +23,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-slate-300">
-              Plataforma e-commerce especializada en repuestos de alto desempeño y accesorios para motocicletas multimarca con explorador interactivo por componente.
+              Plataforma e-commerce especializada en repuestos de alto desempeño y accesorios para motocicletas con explorador interactivo por componente.
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#2F2FE4]/35 bg-[#1A1953]/40 px-3 py-1.5 text-[11px] text-indigo-200">
               <ShieldCheck className="h-3.5 w-3.5 text-[#2F2FE4]" />
@@ -52,11 +53,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/marcas" className="hover:text-white transition">
-                  Marcas Multimarca
-                </Link>
-              </li>
-              <li>
                 <Link to="/accesorios" className="hover:text-white transition">
                   Accesorios y Protección
                 </Link>
@@ -72,24 +68,6 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
-
-          {/* Available Brands */}
-          <div>
-            <h4 className="font-display text-sm font-bold uppercase tracking-widest text-indigo-200">
-              Marcas Disponibles
-            </h4>
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {BRANDS.map((brand) => (
-                <Link
-                  key={brand.id}
-                  to={`/repuestos?marca=${brand.id}`}
-                  className="rounded-lg border border-[#2F2FE4]/25 bg-[#1A1953]/35 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-[#2F2FE4] hover:text-white"
-                >
-                  {brand.name}
-                </Link>
-              ))}
-            </div>
           </div>
 
           {/* Customer Support & Contact */}
@@ -126,6 +104,32 @@ export default function Footer() {
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#2F2FE4]/30 bg-[#1A1953]/50 text-indigo-200 hover:bg-[#2F2FE4] hover:text-white transition"
               >
                 <Share2 className="h-4 w-4" />
+              </a>
+            </div>
+
+            <div className="mt-6 flex w-fit flex-col items-center gap-3 rounded-2xl border border-[#2F2FE4]/30 bg-[#1A1953]/30 p-3">
+              <a
+                href={apkDownloadUrl}
+                download="MotoZone.apk"
+                aria-label="Descargar MotoZone APK desde el codigo QR"
+                className="rounded-lg bg-white p-1.5 transition hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F2FE4]"
+              >
+                <QRCodeSVG
+                  value={apkDownloadUrl}
+                  size={128}
+                  level="M"
+                  marginSize={4}
+                  title="Codigo QR de descarga directa de MotoZone APK"
+                />
+              </a>
+              <p className="text-xs font-bold uppercase tracking-wider text-indigo-100">Descarga la APK</p>
+              <a
+                href={apkDownloadUrl}
+                download="MotoZone.apk"
+                type="application/vnd.android.package-archive"
+                className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#2F2FE4] to-[#162E93] px-4 py-2 text-xs font-bold tracking-wide text-white shadow-neon transition hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F2FE4]"
+              >
+                Descargar APK
               </a>
             </div>
           </div>

@@ -1,5 +1,4 @@
 import React from 'react';
-import MotorcycleSelector from '../components/motorcycle/MotorcycleSelector';
 import MotorcycleViewer from '../components/motorcycle/MotorcycleViewer';
 
 export default function MotorcycleExplorer() {
@@ -10,14 +9,13 @@ export default function MotorcycleExplorer() {
           Estudio Interactivo 2D / 3D
         </span>
         <h1 className="mt-1 font-display text-3xl sm:text-4xl font-bold text-white">
-          Explorador Agusta Bravo 1000 RR y Multimarca
+          Explorador Agusta Bravo 1000 RR
         </h1>
         <p className="mt-1.5 max-w-2xl text-sm text-slate-300">
           Gira la perspectiva, haz zoom, explora el blueprint técnico o activa la escena 3D modular. Selecciona cualquiera de las 18 zonas para ver repuestos compatibles.
         </p>
       </div>
 
-      <MotorcycleSelector />
       <div className="mt-6">
         <MotorcycleViewer />
       </div>

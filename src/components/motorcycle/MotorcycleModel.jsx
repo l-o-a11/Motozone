@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Html, ContactShadows, useGLTF } from '@react-three/drei';
@@ -156,13 +156,32 @@ function ProceduralSuperbike3D({ selectedPartId, onSelectPart }) {
 }
 
 /** Puntos numerados anclados al modelo 3D (giran con él). */
-function PartHotspots3D({ selectedPartId, onSelectPart }) {
+function normalizePartNodeName(name = '') {
+  return name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[._-]\d+$/g, '')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+function partIdForNodeName(name) {
+  const key = normalizePartNodeName(name);
+  if (!key) return null;
+  const part = MOTORCYCLE_PARTS.find((candidate) =>
+    [candidate.id, candidate.name].some((value) => normalizePartNodeName(value) === key)
+  );
+  return part?.id || null;
+}
+
+function PartHotspots3D({ selectedPartId, onSelectPart, positions = {} }) {
   return (
     <>
       {MOTORCYCLE_PARTS.map((part) => {
         const active = selectedPartId === part.id;
+        const position = positions[part.id] || part.pos3d;
         return (
-          <Html key={part.id} position={part.pos3d} center distanceFactor={6} zIndexRange={[20, 0]}>
+          <Html key={part.id} position={position} center distanceFactor={6} zIndexRange={[20, 0]}>
             <button
               type="button"
               onClick={() => onSelectPart(part.id)}
@@ -183,17 +202,22 @@ function PartHotspots3D({ selectedPartId, onSelectPart }) {
 }
 
 // Mallas incrustadas que no son la moto (suelos, planos de apoyo, luces de estudio).
-const BACKDROP_NAME = /^(suelo|floor|ground|piso|plataforma|softbox|plane|plano)/i;
+const BACKDROP_NAME = /^(?:suelo|floor|ground|piso|plataforma|softbox|plane|plano|escritorio)(?:$|[._\s-])/i;
+const UNUSED_MODEL_ROOTS = new Set(['mvso', 'mvso_s_stand']);
 export const MOTO_GLB_URL = '/models/moto.glb';
+useGLTF.setDecoderPath('/draco/');
 
 /** Moto 3D real (archivo .glb exportado desde moto.blend). */
-function MotorcycleGLB({ selectedPartId, onSelectPart }) {
+function MotorcycleGLB({ selectedPartId, onSelectPart, onModelLoaded }) {
   const { scene } = useGLTF(MOTO_GLB_URL);
-  const object = useMemo(() => {
+  const { object, positions } = useMemo(() => {
     const clone = scene.clone(true);
     const kill = [];
     clone.traverse((o) => {
-      if (o !== clone && BACKDROP_NAME.test(o.name || '')) kill.push(o);
+      if (
+        o !== clone &&
+        (BACKDROP_NAME.test(o.name || '') || UNUSED_MODEL_ROOTS.has((o.name || '').toLowerCase()))
+      ) kill.push(o);
     });
     kill.forEach((o) => o.parent && o.parent.remove(o));
 
@@ -207,16 +231,35 @@ function MotorcycleGLB({ selectedPartId, onSelectPart }) {
     clone.traverse((o) => {
       if (o.isMesh) o.frustumCulled = false;
     });
-    return clone;
+    clone.updateMatrixWorld(true);
+
+    const partBounds = new Map();
+    clone.traverse((o) => {
+      const partId = partIdForNodeName(o.name);
+      if (!partId) return;
+      const bounds = new THREE.Box3().setFromObject(o);
+      if (bounds.isEmpty()) return;
+      const existing = partBounds.get(partId);
+      if (existing) existing.union(bounds);
+      else partBounds.set(partId, bounds);
+    });
+    const hotspotPositions = Object.fromEntries(
+      [...partBounds].map(([id, bounds]) => [id, bounds.getCenter(new THREE.Vector3()).toArray()])
+    );
+    return { object: clone, positions: hotspotPositions };
   }, [scene]);
+
+  useEffect(() => {
+    onModelLoaded?.();
+  }, [object, onModelLoaded]);
 
   // Click sobre una pieza: si el mesh (o su padre) se llama como el id de una pieza, se selecciona.
   const handleClick = (e) => {
     for (let o = e.object; o; o = o.parent) {
-      const part = MOTORCYCLE_PARTS.find((p) => p.id === o.name);
-      if (part) {
+      const partId = partIdForNodeName(o.name);
+      if (partId) {
         e.stopPropagation();
-        onSelectPart(part.id);
+        onSelectPart(partId);
         return;
       }
     }
@@ -225,13 +268,13 @@ function MotorcycleGLB({ selectedPartId, onSelectPart }) {
   return (
     <group>
       <primitive object={object} onClick={handleClick} />
-      <PartHotspots3D selectedPartId={selectedPartId} onSelectPart={onSelectPart} />
+      <PartHotspots3D selectedPartId={selectedPartId} onSelectPart={onSelectPart} positions={positions} />
     </group>
   );
 }
 
 /** Usa moto.glb si existe en /public/models; si no, el modelo de respaldo. */
-function MotorcycleScene3D(props) {
+function MotorcycleScene3D({ onModelLoaded, ...props }) {
   const [hasGLB, setHasGLB] = useState(null);
   useEffect(() => {
     let alive = true;
@@ -245,8 +288,11 @@ function MotorcycleScene3D(props) {
       alive = false;
     };
   }, []);
+  useEffect(() => {
+    if (hasGLB === false) onModelLoaded?.();
+  }, [hasGLB, onModelLoaded]);
   if (hasGLB === null) return null;
-  return hasGLB ? <MotorcycleGLB {...props} /> : <ProceduralSuperbike3D {...props} />;
+  return hasGLB ? <MotorcycleGLB {...props} onModelLoaded={onModelLoaded} /> : <ProceduralSuperbike3D {...props} />;
 }
 
 /**
@@ -347,6 +393,12 @@ export default function MotorcycleModel({
   const dragRef = useRef({ dragging: false, startX: 0, startY: 0, origX: 0, origY: 0 });
   const orbitControlsRef = useRef(null);
   const userInteractingRef = useRef(false);
+  const [model3DLoaded, setModel3DLoaded] = useState(false);
+  const markModel3DLoaded = useCallback(() => setModel3DLoaded(true), []);
+
+  useEffect(() => {
+    if (viewMode === '3d-r3f') setModel3DLoaded(false);
+  }, [viewMode]);
 
   const handlePointerDown = (e) => {
     if (viewMode === '3d-r3f') return;
@@ -375,7 +427,7 @@ export default function MotorcycleModel({
 
   if (viewMode === '3d-r3f') {
     return (
-      <div className="relative h-[400px] sm:h-[500px] lg:h-[540px] w-full overflow-hidden rounded-2xl">
+      <div className="relative h-[400px] sm:h-[500px] lg:h-[540px] w-full overflow-hidden rounded-2xl" aria-busy={!model3DLoaded}>
         <Canvas camera={{ position: [2.4, 0.55, 2.3], fov: 42 }}>
           <ambientLight intensity={0.65} />
           <directionalLight position={[4, 6, 4]} intensity={1.8} color="#ffffff" />
@@ -385,6 +437,7 @@ export default function MotorcycleModel({
             <MotorcycleScene3D
               selectedPartId={selectedPartId}
               onSelectPart={onSelectPart}
+              onModelLoaded={markModel3DLoaded}
             />
             <ContactShadows position={[0, -0.9, 0]} opacity={0.55} scale={6} blur={2.4} color="#2F2FE4" />
           </Suspense>
@@ -409,6 +462,15 @@ export default function MotorcycleModel({
             }}
           />
         </Canvas>
+        {!model3DLoaded && (
+          <div className="absolute inset-0 z-40 grid place-items-center bg-[#080616]/95 backdrop-blur-sm" role="status" aria-live="polite">
+            <div className="flex flex-col items-center text-center">
+              <div className="h-12 w-12 animate-spin rounded-full border-2 border-[#2F2FE4]/25 border-t-indigo-300 shadow-[0_0_24px_rgba(47,47,228,0.35)]" />
+              <p className="mt-5 font-display text-sm font-bold uppercase tracking-[0.22em] text-white">Cargando modelo 3D</p>
+              <p className="mt-1 text-xs text-indigo-200/70">Preparando la moto y las piezas interactivas</p>
+            </div>
+          </div>
+        )}
         <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#2F2FE4]/35 bg-[#080616]/85 px-3 py-2 text-[11px] text-slate-300 backdrop-blur-md">
           <span className="font-semibold text-white">Agusta Bravo 1000 RR · Modelo 3D</span>
           <span className="text-indigo-300 font-semibold">Arrastra para rotar 360° · Scroll para zoom</span>

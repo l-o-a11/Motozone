@@ -2,7 +2,6 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Box,
-  Award,
   Wrench,
   Sparkles,
   Tag,
@@ -10,7 +9,6 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import Hero from '../components/home/Hero';
-import MotorcycleSelector from '../components/motorcycle/MotorcycleSelector';
 import { useFluidAnimations } from '../hooks/useFluidAnimations';
 
 const PORTAL_VIEWS = [
@@ -20,13 +18,6 @@ const PORTAL_VIEWS = [
     to: '/explorador',
     Icon: Box,
     badge: 'Principal',
-  },
-  {
-    title: 'Marcas',
-    subtitle: 'Animación de fotogramas de las 11 marcas y sus modelos.',
-    to: '/marcas',
-    Icon: Award,
-    badge: 'Fotogramas',
   },
   {
     title: 'Repuestos',
@@ -65,13 +56,6 @@ export default function Home() {
   return (
     <div ref={pageRef} className="relative z-10">
       <Hero />
-
-      {/* Quick Vehicle Selector on Home */}
-      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <div className="fluid-reveal">
-          <MotorcycleSelector />
-        </div>
-      </section>
 
       {/* Dedicated Views Directory (Multi-page architecture) */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
