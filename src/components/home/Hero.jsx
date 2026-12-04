@@ -25,7 +25,7 @@ export default function Hero() {
     const finalScale = window.innerWidth < 768 ? 0.9 : 1.15;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ onStart: () => setAnimationStarted(true) });
+      const tl = gsap.timeline({ onComplete: () => setAnimationStarted(true) });
 
       // Copy smooth entrance on first load
       if (replayCount === 0) {
@@ -187,7 +187,7 @@ export default function Hero() {
             <Gauge className="h-4 w-4 text-[#2F2FE4]" />
             <span className="font-display font-bold tracking-wider text-white">AGUSTA BRAVO 1000 RR</span>
           </div>
-          <button type="button" onClick={() => setReplayCount((c) => c + 1)} className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl border border-[#2F2FE4]/45 bg-[#1A1953]/80 px-3 py-1.5 text-[11px] font-bold text-indigo-100 transition hover:bg-[#2F2FE4] hover:text-white">
+          <button type="button" onClick={() => { setAnimationStarted(false); setReplayCount((c) => c + 1); }} className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl border border-[#2F2FE4]/45 bg-[#1A1953]/80 px-3 py-1.5 text-[11px] font-bold text-indigo-100 transition hover:bg-[#2F2FE4] hover:text-white">
             <RotateCcw className="h-3.5 w-3.5" /> Repetir llegada
           </button>
         </div>
