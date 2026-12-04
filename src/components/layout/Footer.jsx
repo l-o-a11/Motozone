@@ -120,15 +120,7 @@ export default function Footer() {
                   height={128}
                 />
               </a>
-              <p className="text-xs font-bold uppercase tracking-wider text-indigo-100">Descarga la APK</p>
-              <a
-                href={apkDownloadUrl}
-                download="MotoZone.apk"
-                type="application/vnd.android.package-archive"
-                className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#2F2FE4] to-[#162E93] px-4 py-2 text-xs font-bold tracking-wide text-white shadow-neon transition hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F2FE4]"
-              >
-                Descargar APK
-              </a>
+             
             </div>
           </div>
         </div>
