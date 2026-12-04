@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone, ShieldCheck, Globe, Share2 } from 'lucide-react';
 
 export default function Footer() {
-  const apkDownloadUrl = new URL(`${import.meta.env.BASE_URL}downloads/MotoZone.apk`, window.location.origin).toString();
   return (
     <footer
       id="contacto"
@@ -106,22 +105,6 @@ export default function Footer() {
               </a>
             </div>
 
-            <div className="mt-6 flex w-fit flex-col items-center gap-3 rounded-2xl border border-[#2F2FE4]/30 bg-[#1A1953]/30 p-3">
-              <a
-                href={apkDownloadUrl}
-                download="MotoZone.apk"
-                aria-label="Descargar MotoZone APK desde el codigo QR"
-                className="rounded-lg bg-white p-1.5 transition hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F2FE4]"
-              >
-                <img
-                  src={`${import.meta.env.BASE_URL}downloads/image.png`}
-                  alt="Codigo QR de descarga directa de MotoZone APK"
-                  width={128}
-                  height={128}
-                />
-              </a>
-             
-            </div>
           </div>
         </div>
 
