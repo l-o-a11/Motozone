@@ -105,6 +105,16 @@ export default function Footer() {
               </a>
             </div>
 
+            <div className="mt-6 flex w-fit items-center gap-3 rounded-xl border border-[#2F2FE4]/30 bg-[#1A1953]/40 p-3">
+              <img
+                src="/images/footer-qr.png"
+                alt="Código QR de Motozone"
+                className="h-24 w-24 rounded-md bg-white object-contain p-1"
+              />
+              <p className="max-w-28 text-xs leading-relaxed text-indigo-200">
+                Escanea el código QR
+              </p>
+            </div>
           </div>
         </div>
 
