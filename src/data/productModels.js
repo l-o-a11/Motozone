@@ -1,0 +1,23 @@
+// Mapa producto -> modelo 3D (GLB). Los productos sin entrada conservan el visual de iconos.
+export const PRODUCT_MODELS = {
+  'prod-motor-01': '/models/embrague-stm-evo.glb',
+  'prod-motor-02': '/models/bujias-iridium.glb',
+  'prod-frenos-01': '/models/pinzas-stylema.glb',
+  'prod-frenos-02': '/models/pastillas-double-h.glb',
+  'prod-susp-del-01': '/models/cartucho-nix30.glb',
+  'prod-susp-tras-01': '/models/monoamortiguador-gracing.glb',
+  'prod-rines-01': '/models/rines-piega-r.glb',
+  'prod-cadena-01': '/models/cadena-did-525.glb',
+  'prod-pinones-01': '/models/kit-pinon-corona.glb',
+  'prod-carenado-01': '/models/carenado-carbono.glb',
+  'prod-luces-del-01': '/models/faro-bi-led.glb',
+  'prod-luces-tras-01': '/models/stop-led.glb',
+  'prod-espejos-01': '/models/espejos-stealth.glb',
+  'prod-manubrio-01': '/models/semimanillares.glb',
+  'prod-elec-01': '/models/bateria-lifepo4.glb',
+  'prod-filtro-01': '/models/filtro-aire.glb',
+  'prod-tanque-01': '/models/tapa-tanque.glb',
+  'prod-asiento-01': '/models/sillin-piloto.glb',
+  'prod-lub-01': '/models/aceite-motul-300v.glb',
+  'prod-casco-01': '/models/casco-integral.glb',
+};
